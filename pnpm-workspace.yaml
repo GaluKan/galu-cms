@@ -7,3 +7,5 @@ onlyBuiltDependencies:
   - unrs-resolver
   - better-sqlite3
   - '@libsql/client'
+  - electron
+  - electron-winstaller

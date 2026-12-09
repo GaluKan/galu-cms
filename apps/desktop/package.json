@@ -1,0 +1,111 @@
+{
+  "name": "galu-cms-desktop",
+  "productName": "Galu CMS",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Galu CMS en application de bureau : un double-clic et l'administration s'ouvre.",
+  "license": "MIT",
+  "author": "GaluKan",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-server": "node scripts/prepare-server.mjs",
+    "start": "electron .",
+    "dist": "pnpm prepare-server && electron-builder --publish never",
+    "release": "pnpm prepare-server && electron-builder --publish always"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.galukan.galucms",
+    "productName": "Galu CMS",
+    "copyright": "© 2026 GaluKan · Licence MIT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "splash.html",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          "**/.next/**/*"
+        ]
+      },
+      {
+        "from": "server/node_modules",
+        "to": "server/node_modules",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Galu-CMS-${version}-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Galu CMS",
+      "language": "1036"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "artifactName": "Galu-CMS-${version}-Mac.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Development",
+      "maintainer": "GaluKan",
+      "artifactName": "Galu-CMS-${version}-Linux.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "GaluKan",
+        "repo": "galu-cms",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

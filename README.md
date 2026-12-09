@@ -36,6 +36,19 @@ titre, texte, image, bouton, boîte icône (service), carte de prix, FAQ, avis c
 
 Base de données : **SQLite** par défaut (un simple fichier, rien à installer). **PostgreSQL** est possible pour les gros sites (support en cours).
 
+## Application de bureau (le plus simple)
+
+Télécharge l'installateur dans les [Releases](https://github.com/GaluKan/galu-cms/releases) :
+**Windows** (`.exe`), **Mac Apple Silicon** (`.dmg`) ou **Linux** (`.AppImage` / `.deb`). Double-clic, et l'administration s'ouvre.
+
+- Tout reste sur ton ordinateur : base de données, médias et clé secrète sont dans le dossier de l'utilisateur
+  (menu **Galu CMS → Ouvrir le dossier des données**). Sauvegarde ce dossier pour sauvegarder tes sites.
+- Les installateurs ne sont pas encore signés :
+  - Windows : « Windows a protégé votre ordinateur » → **Informations complémentaires → Exécuter quand même**.
+  - Mac : si « l'app est endommagée », ouvre le Terminal et tape `xattr -cr "/Applications/Galu CMS.app"`.
+- Fabriquer une nouvelle version : change `version` dans `apps/desktop/package.json`, puis pousse l'étiquette `v` + ce numéro
+  (ex. `v0.1.0`). GitHub construit les 3 installateurs et les publie tout seul.
+
 ## Lancer en développement
 
 Il faut [Node.js 22+](https://nodejs.org) et [pnpm](https://pnpm.io).

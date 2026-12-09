@@ -18,6 +18,8 @@ export const adminUiField: GroupField = {
   label: { fr: 'Personnalisation de l’administration', en: 'Admin personalisation' },
   type: 'group',
   admin: {
+    // Visible une fois le compte créé (pas dans le formulaire de création)
+    condition: (data) => Boolean(data?.id),
     description: {
       fr: 'Ces réglages ne concernent que toi : ils te suivent sur tous tes appareils. Ils ne changent rien au site public.',
       en: 'These settings only affect you, on every device. They do not change the public site.',

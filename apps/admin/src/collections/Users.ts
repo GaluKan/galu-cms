@@ -55,8 +55,14 @@ export const Users: CollectionConfig = {
       required: true,
       defaultValue: 'editor',
       saveToJWT: true,
+      admin: {
+        // Masqué dans le formulaire du tout premier compte (qui devient administrateur automatiquement)
+        condition: (_data, _sibling, { user }) => Boolean(user),
+      },
       access: {
-        // Seul un administrateur peut changer un rôle (un éditeur ne peut pas se promouvoir).
+        // Seul un administrateur peut choisir ou changer un rôle (un éditeur ne peut pas se promouvoir).
+        // Au tout premier compte, le champ est masqué : ce compte devient administrateur automatiquement.
+        create: isAdminField,
         update: isAdminField,
       },
       options: [

@@ -12,7 +12,9 @@
     "build": "pnpm --filter @galu-cms/admin build",
     "start": "pnpm --filter @galu-cms/admin start",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r exec tsc --noEmit"
+    "typecheck": "pnpm -r exec tsc --noEmit",
+    "desktop": "pnpm --filter @galu-cms/admin build && pnpm --filter galu-cms-desktop prepare-server && pnpm --filter galu-cms-desktop start",
+    "desktop:dist": "pnpm --filter @galu-cms/admin build && pnpm --filter galu-cms-desktop dist"
   },
   "engines": {
     "node": ">=22"
