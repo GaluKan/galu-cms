@@ -53,9 +53,17 @@ jobs:
           PAYLOAD_SECRET: compilation-seulement
           NEXT_TELEMETRY_DISABLED: '1'
 
+      - name: Préparer le serveur
+        working-directory: apps/desktop
+        run: pnpm prepare-server
+
+      - name: Vérifier que le serveur démarre
+        working-directory: apps/desktop
+        run: pnpm smoke-test
+
       - name: Fabriquer l'application
         working-directory: apps/desktop
-        run: pnpm prepare-server && pnpm exec electron-builder --publish ${{ (startsWith(github.ref, 'refs/tags/v') || inputs.publier) && 'always' || 'never' }}
+        run: pnpm exec electron-builder --publish ${{ (startsWith(github.ref, 'refs/tags/v') || inputs.publier) && 'always' || 'never' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Pas de certificat de signature pour l'instant (voir README)

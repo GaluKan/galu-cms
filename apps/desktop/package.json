@@ -1,7 +1,7 @@
 {
   "name": "galu-cms-desktop",
   "productName": "Galu CMS",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Galu CMS en application de bureau : un double-clic et l'administration s'ouvre.",
   "license": "MIT",
@@ -13,8 +13,9 @@
   "scripts": {
     "prepare-server": "node scripts/prepare-server.mjs",
     "start": "electron .",
-    "dist": "pnpm prepare-server && electron-builder --publish never",
-    "release": "pnpm prepare-server && electron-builder --publish always"
+    "dist": "pnpm prepare-server && pnpm smoke-test && electron-builder --publish never",
+    "release": "pnpm prepare-server && pnpm smoke-test && electron-builder --publish always",
+    "smoke-test": "node scripts/smoke-test.mjs"
   },
   "devDependencies": {
     "electron": "45.7.0",
