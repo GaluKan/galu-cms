@@ -1,7 +1,9 @@
 # Fabrique l'application de bureau Galu CMS pour Windows, Mac et Linux,
 # puis publie les installateurs dans une « Release » GitHub.
-# Déclenchement : pousser une étiquette v0.1.0, v0.2.0… (même numéro que apps/desktop/package.json),
-# ou bouton « Run workflow » dans l'onglet Actions (fabrique sans publier).
+# Déclenchement :
+#  - onglet Actions → « Application de bureau » → Run workflow : coche « publier » pour créer la Release
+#    (le numéro vient de apps/desktop/package.json), sinon les installateurs restent dans l'onglet Actions ;
+#  - ou pousser une étiquette v0.1.0, v0.2.0… (même numéro que apps/desktop/package.json).
 
 name: Application de bureau
 
@@ -9,6 +11,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      publier:
+        description: 'Publier les installateurs dans une Release GitHub'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -48,7 +55,7 @@ jobs:
 
       - name: Fabriquer l'application
         working-directory: apps/desktop
-        run: pnpm prepare-server && pnpm exec electron-builder --publish ${{ startsWith(github.ref, 'refs/tags/v') && 'always' || 'never' }}
+        run: pnpm prepare-server && pnpm exec electron-builder --publish ${{ (startsWith(github.ref, 'refs/tags/v') || inputs.publier) && 'always' || 'never' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Pas de certificat de signature pour l'instant (voir README)

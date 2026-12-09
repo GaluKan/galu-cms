@@ -46,8 +46,8 @@ Télécharge l'installateur dans les [Releases](https://github.com/GaluKan/galu-
 - Les installateurs ne sont pas encore signés :
   - Windows : « Windows a protégé votre ordinateur » → **Informations complémentaires → Exécuter quand même**.
   - Mac : si « l'app est endommagée », ouvre le Terminal et tape `xattr -cr "/Applications/Galu CMS.app"`.
-- Fabriquer une nouvelle version : change `version` dans `apps/desktop/package.json`, puis pousse l'étiquette `v` + ce numéro
-  (ex. `v0.1.0`). GitHub construit les 3 installateurs et les publie tout seul.
+- Fabriquer une nouvelle version : change `version` dans `apps/desktop/package.json`, puis onglet **Actions → Application de bureau → Run workflow**
+  (case « publier » cochée). GitHub construit les 3 installateurs et les publie dans une Release `v` + ce numéro.
 
 ## Lancer en développement
 
