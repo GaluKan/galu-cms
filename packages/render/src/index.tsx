@@ -8,6 +8,7 @@ import { FooterView, HeaderView, type FooterData, type HeaderData } from './chro
 export * from './types'
 export { FooterView, HeaderView, type FooterData, type HeaderData } from './chrome'
 export { themeVars } from './utils'
+export { galuCss } from './css'
 import { themeVars } from './utils'
 
 type S = Record<string, unknown>

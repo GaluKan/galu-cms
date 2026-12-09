@@ -1,4 +1,8 @@
+import path from 'node:path'
 import type { CollectionConfig } from 'payload'
+
+/** Dossier des fichiers envoyés (MEDIA_DIR, sinon ./media dans le dossier de lancement). */
+export const MEDIA_DIR = path.resolve(process.cwd(), process.env.MEDIA_DIR || 'media')
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -24,6 +28,7 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
+    staticDir: MEDIA_DIR,
     focalPoint: true,
     formatOptions: { format: 'webp', options: { quality: 82 } },
     imageSizes: [

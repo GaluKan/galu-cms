@@ -1,5 +1,5 @@
 ---
-import '@galu-cms/render/styles.css'
+import { galuCss } from '@galu-cms/render'
 
 interface Props {
   title: string
@@ -26,6 +26,7 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="generator" content="Galu CMS" />
+    <style set:html={galuCss}></style>
     <style is:global>
       body { margin: 0; }
     </style>

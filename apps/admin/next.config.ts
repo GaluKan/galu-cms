@@ -11,6 +11,8 @@ const repoRoot = path.resolve(dirname, '../..')
 const nextConfig: NextConfig = {
   output: 'standalone',
   transpilePackages: ['@galu-cms/render'],
+  // Modules Node natifs utilisés par la publication FTP/SFTP : chargés tels quels, non empaquetés.
+  serverExternalPackages: ['ssh2', 'ssh2-sftp-client', 'cpu-features', 'basic-ftp'],
   outputFileTracingRoot: repoRoot,
   images: {
     localPatterns: [

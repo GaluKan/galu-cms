@@ -48,7 +48,22 @@ pnpm dev
 
 Ouvre ensuite <http://localhost:3000/admin> et crée le premier compte : il sera administrateur.
 
-## Générer le site public
+## Publier le site en un clic
+
+Dans l'administration, menu **Publication** (réservé aux administrateurs) : choisis une destination, puis clique **Publier le site** en haut de l'écran. Les éditeurs peuvent aussi publier.
+
+| Destination | Ce qu'il faut |
+| --- | --- |
+| Fichier ZIP | Rien : le site se télécharge (lien « ZIP » à côté du bouton) |
+| GitHub Pages | Compte, dépôt, branche (`gh-pages`) et un jeton *fine-grained* (droits Contents + Pages) |
+| Netlify | Site ID et jeton personnel |
+| Vercel | Nom du projet et jeton |
+| FTP / FTPS | Serveur, identifiant, mot de passe, dossier (souvent `/www`) |
+| SFTP | Serveur, identifiant, mot de passe, dossier |
+
+Le site est généré directement par l'administration : HTML statique sans JavaScript, médias, page 404, `sitemap.xml` et `robots.txt`. Jetons et mots de passe sont chiffrés en base avec une clé tirée de `PAYLOAD_SECRET` (ne la change pas après coup, sinon il faudra les ressaisir).
+
+## Générer le site public avec Astro (développeurs)
 
 L'administration doit tourner. Seules les pages **publiées** sont exportées ; la page dont l'adresse est `accueil` devient la page d'accueil.
 

@@ -12,9 +12,11 @@ import { Media } from './collections/Media'
 import { migrations as sqliteMigrations } from './migrations/sqlite'
 import { Pages } from './collections/Pages'
 import { Users } from './collections/Users'
+import { publishEndpoints } from './publish/endpoints'
 import { SiteSettings } from './globals/SiteSettings'
 import { Footer } from './globals/Footer'
 import { Header } from './globals/Header'
+import { Publication } from './globals/Publication'
 import { Theme } from './globals/Theme'
 
 const filename = fileURLToPath(import.meta.url)
@@ -50,6 +52,10 @@ export default buildConfig({
     meta: {
       titleSuffix: ' · Galu CMS',
     },
+    components: {
+      // Bouton « Publier le site » en haut de toutes les pages
+      actions: ['@/components/PublishButton#PublishButton'],
+    },
     // Panneau à gauche, aperçu en direct à droite (comme Elementor).
     livePreview: {
       collections: ['pages'],
@@ -71,7 +77,8 @@ export default buildConfig({
     fallbackLanguage: 'fr',
   },
   collections: [Pages, Media, Users],
-  globals: [Header, Footer, SiteSettings, Theme],
+  globals: [Header, Footer, SiteSettings, Theme, Publication],
+  endpoints: publishEndpoints,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'galu-dev-secret-a-changer',
   typescript: {

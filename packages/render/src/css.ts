@@ -1,4 +1,5 @@
-/* Galu CMS : styles du rendu des pages (sections > colonnes > widgets). */
+/* Galu CMS : feuille de style du rendu, injectée dans chaque page (pas de fichier CSS à charger). */
+export const galuCss = `/* Galu CMS : styles du rendu des pages (sections > colonnes > widgets). */
 
 .g-page {
   color: var(--g-text);
@@ -341,3 +342,4 @@ h4.g-heading { font-size: 1.15rem; }
 
 /* Ancres (#tarifs…) : ne pas passer sous l’en-tête collant */
 .g-section[id] { scroll-margin-top: 120px; }
+`

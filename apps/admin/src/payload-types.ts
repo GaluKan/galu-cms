@@ -96,12 +96,14 @@ export interface Config {
     footer: Footer;
     'site-settings': SiteSetting;
     theme: Theme;
+    publication: Publication;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     theme: ThemeSelect<false> | ThemeSelect<true>;
+    publication: PublicationSelect<false> | PublicationSelect<true>;
   };
   locale: null;
   widgets: {
@@ -1290,6 +1292,89 @@ export interface Theme {
   createdAt?: string | null;
 }
 /**
+ * Choose where to put the site online, then use the "Publish site" button.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publication".
+ */
+export interface Publication {
+  id: number;
+  target: 'zip' | 'github' | 'netlify' | 'vercel' | 'ftp' | 'sftp';
+  /**
+   * E.g. https://my-site.com
+   */
+  siteUrl?: string | null;
+  /**
+   * Usually empty. GitHub project page: /repo-name
+   */
+  basePath?: string | null;
+  /**
+   * Fine-grained token limited to this repo with Contents and Pages write access.
+   */
+  github?: {
+    owner?: string | null;
+    repo?: string | null;
+    branch?: string | null;
+    /**
+     * Stored encrypted. To change it, clear the field and paste the new value.
+     */
+    token?: string | null;
+  };
+  /**
+   * Site ID from Site configuration; token from Personal access tokens.
+   */
+  netlify?: {
+    siteId?: string | null;
+    /**
+     * Stored encrypted. To change it, clear the field and paste the new value.
+     */
+    token?: string | null;
+  };
+  /**
+   * Token from Account settings → Tokens.
+   */
+  vercel?: {
+    project?: string | null;
+    teamId?: string | null;
+    /**
+     * Stored encrypted. To change it, clear the field and paste the new value.
+     */
+    token?: string | null;
+  };
+  /**
+   * Found in your hosting control panel.
+   */
+  server?: {
+    /**
+     * Ex. : ftp.mon-hebergeur.fr
+     */
+    host?: string | null;
+    /**
+     * Vide = 21 (FTP) ou 22 (SFTP)
+     */
+    port?: number | null;
+    user?: string | null;
+    /**
+     * Stored encrypted. To change it, clear the field and paste the new value.
+     */
+    password?: string | null;
+    /**
+     * Often /www or /public_html
+     */
+    remoteDir?: string | null;
+    secure?: boolean | null;
+  };
+  status?: {
+    at?: string | null;
+    result?: ('success' | 'error') | null;
+    by?: string | null;
+    message?: string | null;
+    url?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -1416,6 +1501,58 @@ export interface ThemeSelect<T extends boolean = true> {
   bodyFont?: T;
   radius?: T;
   containerWidth?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publication_select".
+ */
+export interface PublicationSelect<T extends boolean = true> {
+  target?: T;
+  siteUrl?: T;
+  basePath?: T;
+  github?:
+    | T
+    | {
+        owner?: T;
+        repo?: T;
+        branch?: T;
+        token?: T;
+      };
+  netlify?:
+    | T
+    | {
+        siteId?: T;
+        token?: T;
+      };
+  vercel?:
+    | T
+    | {
+        project?: T;
+        teamId?: T;
+        token?: T;
+      };
+  server?:
+    | T
+    | {
+        host?: T;
+        port?: T;
+        user?: T;
+        password?: T;
+        remoteDir?: T;
+        secure?: T;
+      };
+  status?:
+    | T
+    | {
+        at?: T;
+        result?: T;
+        by?: T;
+        message?: T;
+        url?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

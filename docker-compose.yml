@@ -7,10 +7,11 @@ services:
       - '3000:3000'
     environment:
       DATABASE_URL: file:/data/galu.db
+      MEDIA_DIR: /data/media
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Définis PAYLOAD_SECRET dans un fichier .env}
     volumes:
       - galu-data:/data
-      - galu-media:/app/apps/admin/media
+      - galu-media:/data/media
     restart: unless-stopped
 
   # PostgreSQL (optionnel) : décommente ce bloc et mets
