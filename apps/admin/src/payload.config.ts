@@ -47,6 +47,8 @@ if (!process.env.PAYLOAD_SECRET && process.env.NODE_ENV === 'production') {
 export default buildConfig({
   admin: {
     user: Users.slug,
+    // Avatar intégré : pas d'appel à Gravatar (respect de la vie privée)
+    avatar: 'default',
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -58,6 +60,13 @@ export default buildConfig({
       actions: ['@/components/PublishButton#PublishButton'],
       // Kits de démarrage sur le tableau de bord
       beforeDashboard: ['@/components/KitsPanel#KitsPanel'],
+      // Préférences de chaque utilisateur (couleur, mode, langue, taille du texte)
+      providers: ['@/components/AdminPreferences#AdminPreferences'],
+      // Logo et icône : ceux du site
+      graphics: {
+        Logo: '@/components/AdminBrand#AdminLogo',
+        Icon: '@/components/AdminBrand#AdminIcon',
+      },
     },
     // Panneau à gauche, aperçu en direct à droite (comme Elementor).
     livePreview: {

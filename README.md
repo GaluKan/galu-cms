@@ -48,6 +48,13 @@ pnpm dev
 
 Ouvre ensuite <http://localhost:3000/admin> et crée le premier compte : il sera administrateur.
 
+## Administration personnalisable
+
+Chaque utilisateur règle son administration dans **son compte → Personnalisation de l'administration** :
+couleur d'accent (8 couleurs ou couleur libre), mode clair / sombre / automatique, langue (français ou anglais) et taille du texte.
+Ces réglages sont enregistrés dans son compte : ils le suivent sur tous ses appareils et ne changent rien au site public.
+La page de connexion et la barre du haut affichent le logo et le nom du site (Réglages du site).
+
 ## Kits de démarrage
 
 Sur le tableau de bord (administrateurs), **Kits de démarrage → Importer ce kit** crée un site complet en quelques secondes :

@@ -1,5 +1,7 @@
 import type { Access, CollectionConfig, FieldAccess } from 'payload'
 
+import { adminUiField } from '../fields/adminUi'
+
 const isAdmin: Access = ({ req }) => req.user?.role === 'admin'
 const isAdminField: FieldAccess = ({ req }) => req.user?.role === 'admin'
 // Un utilisateur voit et modifie son propre compte ; un admin voit et modifie tout le monde.
@@ -62,5 +64,6 @@ export const Users: CollectionConfig = {
         { label: { fr: 'Éditeur', en: 'Editor' }, value: 'editor' },
       ],
     },
+    adminUiField,
   ],
 }

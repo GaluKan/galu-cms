@@ -22,8 +22,12 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { SectionRowLabel as SectionRowLabel_ae1c4365d5ae4136760591ff946aa806 } from '@/components/SectionRowLabel'
+import { AccentColorField as AccentColorField_3f5b012ac3d1e4e2687c79c3c9cc239e } from '@/components/AccentColorField'
+import { AdminIcon as AdminIcon_5fee7b1d7887f8ee4c45775348e4cb18 } from '@/components/AdminBrand'
+import { AdminLogo as AdminLogo_5fee7b1d7887f8ee4c45775348e4cb18 } from '@/components/AdminBrand'
 import { PublishButton as PublishButton_9f239ede53c2fbd2fe6091db1ec7e675 } from '@/components/PublishButton'
 import { KitsPanel as KitsPanel_569c29dd064d80497982e5d59da7d555 } from '@/components/KitsPanel'
+import { AdminPreferences as AdminPreferences_814daadfe0ffd7a63113f40d307a833d } from '@/components/AdminPreferences'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -52,7 +56,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/components/SectionRowLabel#SectionRowLabel": SectionRowLabel_ae1c4365d5ae4136760591ff946aa806,
+  "@/components/AccentColorField#AccentColorField": AccentColorField_3f5b012ac3d1e4e2687c79c3c9cc239e,
+  "@/components/AdminBrand#AdminIcon": AdminIcon_5fee7b1d7887f8ee4c45775348e4cb18,
+  "@/components/AdminBrand#AdminLogo": AdminLogo_5fee7b1d7887f8ee4c45775348e4cb18,
   "@/components/PublishButton#PublishButton": PublishButton_9f239ede53c2fbd2fe6091db1ec7e675,
   "@/components/KitsPanel#KitsPanel": KitsPanel_569c29dd064d80497982e5d59da7d555,
+  "@/components/AdminPreferences#AdminPreferences": AdminPreferences_814daadfe0ffd7a63113f40d307a833d,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

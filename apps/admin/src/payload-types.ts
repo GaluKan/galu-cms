@@ -156,6 +156,9 @@ export interface Page {
          * Not shown on the site
          */
         name?: string | null;
+        /**
+         * Up to 4 columns side by side. A 100% column takes the whole row.
+         */
         columns?:
           | {
               widgets?:
@@ -531,6 +534,15 @@ export interface User {
   id: number;
   name?: string | null;
   role: 'admin' | 'editor';
+  /**
+   * These settings only affect you, on every device. They do not change the public site.
+   */
+  ui?: {
+    accentColor?: string | null;
+    theme?: ('auto' | 'light' | 'dark') | null;
+    language?: ('fr' | 'en') | null;
+    textSize?: ('normal' | 'large' | 'xlarge') | null;
+  };
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1036,6 +1048,14 @@ export interface MediaSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  ui?:
+    | T
+    | {
+        accentColor?: T;
+        theme?: T;
+        language?: T;
+        textSize?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   email?: T;
