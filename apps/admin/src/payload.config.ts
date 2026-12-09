@@ -13,6 +13,7 @@ import { migrations as sqliteMigrations } from './migrations/sqlite'
 import { Pages } from './collections/Pages'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
+import { Theme } from './globals/Theme'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -47,13 +48,28 @@ export default buildConfig({
     meta: {
       titleSuffix: ' · Galu CMS',
     },
+    // Panneau à gauche, aperçu en direct à droite (comme Elementor).
+    livePreview: {
+      collections: ['pages'],
+      url: ({ data, req }) => {
+        // L'aperçu est servi par la même application : on reprend l'adresse utilisée dans le navigateur.
+        const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'localhost:3000'
+        const proto = req.headers.get('x-forwarded-proto') || 'http'
+        return `${proto}://${host}/apercu/${data?.slug || 'accueil'}`
+      },
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 390, height: 844 },
+        { label: 'Tablette', name: 'tablet', width: 820, height: 1180 },
+        { label: 'Ordinateur', name: 'desktop', width: 1440, height: 900 },
+      ],
+    },
   },
   i18n: {
     supportedLanguages: { fr, en },
     fallbackLanguage: 'fr',
   },
   collections: [Pages, Media, Users],
-  globals: [SiteSettings],
+  globals: [SiteSettings, Theme],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'galu-dev-secret-a-changer',
   typescript: {

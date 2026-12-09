@@ -1,0 +1,22 @@
+{
+  "name": "@galu-cms/site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site public de Galu CMS : HTML statique généré depuis l'administration.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-content.mjs",
+    "build": "node scripts/fetch-content.mjs && astro build",
+    "build:offline": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@galu-cms/render": "workspace:*",
+    "@payloadcms/richtext-lexical": "3.95.0",
+    "astro": "7.4.14",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  }
+}

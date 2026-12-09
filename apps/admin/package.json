@@ -15,8 +15,10 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
   },
   "dependencies": {
+    "@galu-cms/render": "workspace:*",
     "@payloadcms/db-postgres": "3.95.0",
     "@payloadcms/db-sqlite": "3.95.0",
+    "@payloadcms/live-preview-react": "3.95.0",
     "@payloadcms/next": "3.95.0",
     "@payloadcms/richtext-lexical": "3.95.0",
     "@payloadcms/translations": "3.95.0",

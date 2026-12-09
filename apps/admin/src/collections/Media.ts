@@ -27,9 +27,9 @@ export const Media: CollectionConfig = {
     focalPoint: true,
     formatOptions: { format: 'webp', options: { quality: 82 } },
     imageSizes: [
-      { name: 'thumbnail', width: 400 },
-      { name: 'medium', width: 960 },
-      { name: 'large', width: 1920 },
+      { name: 'thumbnail', width: 400, formatOptions: { format: 'webp', options: { quality: 80 } } },
+      { name: 'medium', width: 960, formatOptions: { format: 'webp', options: { quality: 80 } } },
+      { name: 'large', width: 1920, withoutEnlargement: true, formatOptions: { format: 'webp', options: { quality: 82 } } },
     ],
   },
 }

@@ -1,0 +1,23 @@
+---
+import { PageView } from '@galu-cms/render'
+
+import { content, mediaUrl, pathFor, type PublishedPage } from '../content'
+import Base from '../layouts/Base.astro'
+
+export function getStaticPaths() {
+  return content.pages.map((page) => ({
+    params: { slug: pathFor(page.slug) || undefined },
+    props: { page },
+  }))
+}
+
+const { page } = Astro.props as { page: PublishedPage }
+const siteName = content.settings?.siteName || ''
+const title = page.seo?.metaTitle || (siteName && page.slug !== 'accueil' ? `${page.title} · ${siteName}` : page.title)
+const og = page.seo?.ogImage
+const image = og && typeof og === 'object' && og.url ? mediaUrl(og.url) : null
+---
+
+<Base title={title} description={page.seo?.metaDescription} image={image}>
+  <PageView layout={page.layout} theme={content.theme} settings={content.settings} mediaUrl={mediaUrl} />
+</Base>

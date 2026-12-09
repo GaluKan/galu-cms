@@ -93,9 +93,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    theme: Theme;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    theme: ThemeSelect<false> | ThemeSelect<true>;
   };
   locale: null;
   widgets: {
@@ -142,21 +144,322 @@ export interface Page {
    * Part of the URL after the domain, e.g. "contact". "accueil" = home page.
    */
   slug: string;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  layout?:
+    | {
+        /**
+         * Not shown on the site
+         */
+        name?: string | null;
+        columns?:
+          | {
+              widgets?:
+                | (
+                    | {
+                        text: string;
+                        tag?: ('h1' | 'h2' | 'h3' | 'h4') | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          /**
+                           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+                           */
+                          color?: string | null;
+                          size?: ('s' | 'm' | 'l' | 'xl') | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'heading';
+                      }
+                    | {
+                        content: {
+                          root: {
+                            type: string;
+                            children: {
+                              type: any;
+                              version: number;
+                              [k: string]: unknown;
+                            }[];
+                            direction: ('ltr' | 'rtl') | null;
+                            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                            indent: number;
+                            version: number;
+                          };
+                          [k: string]: unknown;
+                        };
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          /**
+                           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+                           */
+                          color?: string | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'text';
+                      }
+                    | {
+                        image: number | Media;
+                        caption?: string | null;
+                        /**
+                         * URL, page path or anchor.
+                         */
+                        link?: string | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          width?: number | null;
+                          radius?: number | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'image';
+                      }
+                    | {
+                        label: string;
+                        /**
+                         * URL, page path or anchor.
+                         */
+                        link: string;
+                        newTab?: boolean | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          variant?: ('solid' | 'outline' | 'link') | null;
+                          /**
+                           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+                           */
+                          color?: string | null;
+                          size?: ('s' | 'm' | 'l') | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'button';
+                      }
+                    | {
+                        /**
+                         * E.g. 💻 🛠️ 🔒 📶
+                         */
+                        icon?: string | null;
+                        title: string;
+                        text?: string | null;
+                        /**
+                         * URL, page path or anchor.
+                         */
+                        link?: string | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          /**
+                           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+                           */
+                          iconColor?: string | null;
+                          card?: boolean | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'iconBox';
+                      }
+                    | {
+                        title: string;
+                        /**
+                         * Ex. : 49 €
+                         */
+                        price: string;
+                        /**
+                         * Ex. : / heure, TTC
+                         */
+                        period?: string | null;
+                        features?:
+                          | {
+                              text: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        buttonLabel?: string | null;
+                        /**
+                         * URL, page path or anchor.
+                         */
+                        buttonLink?: string | null;
+                        featured?: boolean | null;
+                        /**
+                         * Ex. : Le plus demandé
+                         */
+                        badge?: string | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          /**
+                           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+                           */
+                          accentColor?: string | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'priceCard';
+                      }
+                    | {
+                        items?:
+                          | {
+                              question: string;
+                              answer: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          openFirst?: boolean | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'faq';
+                      }
+                    | {
+                        quote: string;
+                        author: string;
+                        /**
+                         * Ex. : Particulier, Manosque
+                         */
+                        role?: string | null;
+                        rating?: number | null;
+                        photo?: (number | null) | Media;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          card?: boolean | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'testimonial';
+                      }
+                    | {
+                        images: (number | Media)[];
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          columns?: number | null;
+                          gap?: number | null;
+                          radius?: number | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'gallery';
+                      }
+                    | {
+                        showPhone?: boolean | null;
+                        showEmail?: boolean | null;
+                        showAddress?: boolean | null;
+                        showArea?: boolean | null;
+                        /**
+                         * Details come from Site settings.
+                         */
+                        hours?: string | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          /**
+                           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+                           */
+                          color?: string | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'contactInfo';
+                      }
+                    | {
+                        label?: string | null;
+                        latitude: number;
+                        longitude: number;
+                        zoom?: number | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          height?: number | null;
+                          radius?: number | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'map';
+                      }
+                    | {
+                        height?: number | null;
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'spacer';
+                      }
+                  )[]
+                | null;
+              /**
+               * Admins only.
+               */
+              style?: {
+                width?: ('auto' | '25' | '33' | '50' | '66' | '75' | '100') | null;
+                /**
+                 * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+                 */
+                background?: string | null;
+                padding?: number | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Admins only.
+         */
+        style?: {
+          /**
+           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+           */
+          background?: string | null;
+          backgroundImage?: (number | null) | Media;
+          overlay?: number | null;
+          /**
+           * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+           */
+          textColor?: string | null;
+          paddingTop?: number | null;
+          paddingBottom?: number | null;
+          width?: ('boxed' | 'narrow' | 'full') | null;
+          gap?: number | null;
+          verticalAlign?: ('start' | 'center' | 'end') | null;
+          /**
+           * E.g. pricing → #pricing
+           */
+          anchor?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
   seo?: {
     metaTitle?: string | null;
     metaDescription?: string | null;
@@ -419,7 +722,244 @@ export interface PayloadMigration {
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
-  content?: T;
+  layout?:
+    | T
+    | {
+        name?: T;
+        columns?:
+          | T
+          | {
+              widgets?:
+                | T
+                | {
+                    heading?:
+                      | T
+                      | {
+                          text?: T;
+                          tag?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                color?: T;
+                                size?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    text?:
+                      | T
+                      | {
+                          content?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                color?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    image?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          link?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                width?: T;
+                                radius?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    button?:
+                      | T
+                      | {
+                          label?: T;
+                          link?: T;
+                          newTab?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                variant?: T;
+                                color?: T;
+                                size?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    iconBox?:
+                      | T
+                      | {
+                          icon?: T;
+                          title?: T;
+                          text?: T;
+                          link?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                iconColor?: T;
+                                card?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    priceCard?:
+                      | T
+                      | {
+                          title?: T;
+                          price?: T;
+                          period?: T;
+                          features?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          buttonLabel?: T;
+                          buttonLink?: T;
+                          featured?: T;
+                          badge?: T;
+                          style?:
+                            | T
+                            | {
+                                accentColor?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    faq?:
+                      | T
+                      | {
+                          items?:
+                            | T
+                            | {
+                                question?: T;
+                                answer?: T;
+                                id?: T;
+                              };
+                          style?:
+                            | T
+                            | {
+                                openFirst?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    testimonial?:
+                      | T
+                      | {
+                          quote?: T;
+                          author?: T;
+                          role?: T;
+                          rating?: T;
+                          photo?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                card?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    gallery?:
+                      | T
+                      | {
+                          images?: T;
+                          style?:
+                            | T
+                            | {
+                                columns?: T;
+                                gap?: T;
+                                radius?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    contactInfo?:
+                      | T
+                      | {
+                          showPhone?: T;
+                          showEmail?: T;
+                          showAddress?: T;
+                          showArea?: T;
+                          hours?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                color?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    map?:
+                      | T
+                      | {
+                          label?: T;
+                          latitude?: T;
+                          longitude?: T;
+                          zoom?: T;
+                          style?:
+                            | T
+                            | {
+                                height?: T;
+                                radius?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    spacer?:
+                      | T
+                      | {
+                          height?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              style?:
+                | T
+                | {
+                    width?: T;
+                    background?: T;
+                    padding?: T;
+                  };
+              id?: T;
+            };
+        style?:
+          | T
+          | {
+              background?: T;
+              backgroundImage?: T;
+              overlay?: T;
+              textColor?: T;
+              paddingTop?: T;
+              paddingBottom?: T;
+              width?: T;
+              gap?: T;
+              verticalAlign?: T;
+              anchor?: T;
+            };
+        id?: T;
+      };
   seo?:
     | T
     | {
@@ -605,6 +1145,24 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "theme".
+ */
+export interface Theme {
+  id: number;
+  primary?: string | null;
+  secondary?: string | null;
+  text?: string | null;
+  background?: string | null;
+  surface?: string | null;
+  headingFont?: ('system' | 'rounded' | 'serif' | 'mono') | null;
+  bodyFont?: ('system' | 'rounded' | 'serif' | 'mono') | null;
+  radius?: number | null;
+  containerWidth?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -625,6 +1183,24 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "theme_select".
+ */
+export interface ThemeSelect<T extends boolean = true> {
+  primary?: T;
+  secondary?: T;
+  text?: T;
+  background?: T;
+  surface?: T;
+  headingFont?: T;
+  bodyFont?: T;
+  radius?: T;
+  containerWidth?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

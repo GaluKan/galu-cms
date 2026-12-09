@@ -11,3 +11,8 @@ next-env.d.ts
 media/
 .DS_Store
 *.log
+
+# Site statique : contenu et médias récupérés à chaque build
+apps/site/public/media/
+apps/site/src/data/
+apps/site/.astro/

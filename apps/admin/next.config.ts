@@ -10,6 +10,7 @@ const repoRoot = path.resolve(dirname, '../..')
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  transpilePackages: ['@galu-cms/render'],
   outputFileTracingRoot: repoRoot,
   images: {
     localPatterns: [

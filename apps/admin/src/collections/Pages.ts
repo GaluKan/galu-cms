@@ -1,9 +1,9 @@
 import type { CollectionConfig } from 'payload'
 
+import { layoutField } from '../fields/layout'
+
 /**
- * Pages du site.
- * Les blocs de mise en page (héro, services, tarifs, contact…) seront ajoutés
- * à l'étape « éditeur de blocs », une fois la liste validée.
+ * Pages du site, construites façon Elementor : Sections > Colonnes > Widgets.
  */
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -56,13 +56,7 @@ export const Pages: CollectionConfig = {
       tabs: [
         {
           label: { fr: 'Contenu', en: 'Content' },
-          fields: [
-            {
-              name: 'content',
-              label: { fr: 'Contenu', en: 'Content' },
-              type: 'richText',
-            },
-          ],
+          fields: [layoutField],
         },
         {
           label: 'SEO',

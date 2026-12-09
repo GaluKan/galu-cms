@@ -17,8 +17,20 @@ N'importe qui peut l'installer et l'utiliser seul : sans compte, sans abonnement
 
 | Dossier | Rôle |
 | --- | --- |
-| `apps/admin` | Administration (basée sur [Payload](https://payloadcms.com), licence MIT) |
-| `packages/` | Briques partagées (blocs, kits, générateur) — à venir |
+| `apps/admin` | Administration (basée sur [Payload](https://payloadcms.com), licence MIT) avec aperçu en direct |
+| `apps/site` | Site public : HTML statique généré avec [Astro](https://astro.build), sans JavaScript côté visiteur |
+| `packages/render` | Moteur de rendu partagé : sections, colonnes, widgets |
+
+## L'éditeur (façon Elementor)
+
+Une page = des **sections**, chaque section = 1 à 4 **colonnes**, chaque colonne = des **widgets** :
+titre, texte, image, bouton, boîte icône (service), carte de prix, FAQ, avis client, galerie, coordonnées, carte, espace.
+
+- Chaque widget a un onglet **Contenu** et un onglet **Style**.
+- **Administrateur** : modifie tout (contenu, style, thème).
+- **Éditeur** (le client) : modifie les textes et les images ; le style et le thème sont verrouillés, côté serveur.
+- Bouton **Aperçu** dans l'éditeur : le formulaire à gauche, la page à droite, mise à jour à chaque frappe (mobile, tablette, ordinateur).
+- **Thème** : couleurs, polices, arrondis et largeur, utilisés partout (mots `primary`, `secondary`… dans les couleurs).
 
 Base de données : **SQLite** par défaut (un simple fichier, rien à installer). **PostgreSQL** est possible pour les gros sites (support en cours).
 
@@ -33,6 +45,16 @@ pnpm dev
 ```
 
 Ouvre ensuite <http://localhost:3000/admin> et crée le premier compte : il sera administrateur.
+
+## Générer le site public
+
+L'administration doit tourner. Seules les pages **publiées** sont exportées ; la page dont l'adresse est `accueil` devient la page d'accueil.
+
+```bash
+GALU_ADMIN_URL=http://localhost:3000 SITE_URL=https://mon-site.fr pnpm --filter @galu-cms/site build
+```
+
+Le site est dans `apps/site/dist` : à envoyer sur GitHub Pages, Netlify ou un FTP. Pour un sous-dossier (GitHub Pages d'un dépôt), ajoute `SITE_BASE=/nom-du-depot`.
 
 ## Lancer avec Docker
 
