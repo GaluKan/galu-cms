@@ -1,0 +1,20 @@
+{
+  "name": "galu-cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Galu CMS : un CMS gratuit et libre pour créer des sites internet rapidement et proprement.",
+  "license": "MIT",
+  "author": "GaluKan",
+  "repository": "github:GaluKan/galu-cms",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @galu-cms/admin dev",
+    "build": "pnpm --filter @galu-cms/admin build",
+    "start": "pnpm --filter @galu-cms/admin start",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r exec tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

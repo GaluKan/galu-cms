@@ -1,0 +1,30 @@
+# Lancer Galu CMS avec Docker :  docker compose up -d
+# Puis ouvrir http://localhost:3000/admin
+services:
+  galu-cms:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      DATABASE_URL: file:/data/galu.db
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Définis PAYLOAD_SECRET dans un fichier .env}
+    volumes:
+      - galu-data:/data
+      - galu-media:/app/apps/admin/media
+    restart: unless-stopped
+
+  # PostgreSQL (optionnel) : décommente ce bloc et mets
+  # DATABASE_URL: postgres://galu:galu@postgres:5432/galu
+  # postgres:
+  #   image: postgres:17-alpine
+  #   environment:
+  #     POSTGRES_USER: galu
+  #     POSTGRES_PASSWORD: galu
+  #     POSTGRES_DB: galu
+  #   volumes:
+  #     - galu-pg:/var/lib/postgresql/data
+
+volumes:
+  galu-data:
+  galu-media:
+  # galu-pg:
