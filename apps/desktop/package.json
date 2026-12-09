@@ -5,7 +5,10 @@
   "private": true,
   "description": "Galu CMS en application de bureau : un double-clic et l'administration s'ouvre.",
   "license": "MIT",
-  "author": "GaluKan",
+  "author": {
+    "name": "GaluKan",
+    "email": "GaluKan@users.noreply.github.com"
+  },
   "main": "main.cjs",
   "scripts": {
     "prepare-server": "node scripts/prepare-server.mjs",
@@ -97,7 +100,8 @@
       ],
       "category": "Development",
       "maintainer": "GaluKan",
-      "artifactName": "Galu-CMS-${version}-Linux.${ext}"
+      "artifactName": "Galu-CMS-${version}-Linux.${ext}",
+      "syncDesktopName": true
     },
     "publish": [
       {
@@ -107,5 +111,7 @@
         "releaseType": "release"
       }
     ]
-  }
+  },
+  "homepage": "https://github.com/GaluKan/galu-cms",
+  "desktopName": "galu-cms.desktop"
 }
