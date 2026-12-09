@@ -48,6 +48,19 @@ pnpm dev
 
 Ouvre ensuite <http://localhost:3000/admin> et crée le premier compte : il sera administrateur.
 
+## Kits de démarrage
+
+Sur le tableau de bord (administrateurs), **Kits de démarrage → Importer ce kit** crée un site complet en quelques secondes :
+pages publiées, thème, en-tête, pied de page, réglages et illustrations. Tout ce qui est entre [crochets] est à remplacer.
+
+| Kit | Pages |
+| --- | --- |
+| Dépannage informatique (rouge et noir) | Accueil, Services, Tarifs, Contact, À propos, Avis, Mentions légales, Confidentialité |
+
+Les pages existantes ne sont jamais écrasées sans cocher « Remplacer les pages existantes ». Les avis du kit sont des **exemples à remplacer par de vrais avis** ; les mentions légales et la politique de confidentialité sont des modèles à compléter et à vérifier.
+
+Ajouter un kit : un dossier dans `apps/admin/src/kits/` (voir `depannage/`) et une ligne dans `KITS` (`kits/import.ts`).
+
 ## Publier le site en un clic
 
 Dans l'administration, menu **Publication** (réservé aux administrateurs) : choisis une destination, puis clique **Publier le site** en haut de l'écran. Les éditeurs peuvent aussi publier.

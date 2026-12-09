@@ -23,6 +23,7 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { SectionRowLabel as SectionRowLabel_ae1c4365d5ae4136760591ff946aa806 } from '@/components/SectionRowLabel'
 import { PublishButton as PublishButton_9f239ede53c2fbd2fe6091db1ec7e675 } from '@/components/PublishButton'
+import { KitsPanel as KitsPanel_569c29dd064d80497982e5d59da7d555 } from '@/components/KitsPanel'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -52,5 +53,6 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/components/SectionRowLabel#SectionRowLabel": SectionRowLabel_ae1c4365d5ae4136760591ff946aa806,
   "@/components/PublishButton#PublishButton": PublishButton_9f239ede53c2fbd2fe6091db1ec7e675,
+  "@/components/KitsPanel#KitsPanel": KitsPanel_569c29dd064d80497982e5d59da7d555,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

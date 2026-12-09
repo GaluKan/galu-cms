@@ -53,11 +53,12 @@ export const galuCss = `/* Galu CMS : styles du rendu des pages (sections > colo
   flex: 1 1 0;
   min-width: 0;
 }
-.g-col-25 { flex: 0 0 calc(25% - 24px); }
-.g-col-33 { flex: 0 0 calc(33.333% - 22px); }
-.g-col-50 { flex: 0 0 calc(50% - 16px); }
-.g-col-66 { flex: 0 0 calc(66.666% - 11px); }
-.g-col-75 { flex: 0 0 calc(75% - 8px); }
+/* Largeurs fixes : on retire la part d'espacement pour que les colonnes tiennent sur une ligne */
+.g-col-25 { flex: 0 0 calc(25% - var(--g-gap, 32px) * 0.75); }
+.g-col-33 { flex: 0 0 calc(33.333% - var(--g-gap, 32px) * 0.667); }
+.g-col-50 { flex: 0 0 calc(50% - var(--g-gap, 32px) * 0.5); }
+.g-col-66 { flex: 0 0 calc(66.666% - var(--g-gap, 32px) * 0.334); }
+.g-col-75 { flex: 0 0 calc(75% - var(--g-gap, 32px) * 0.25); }
 .g-col-100 { flex: 0 0 100%; }
 @media (max-width: 767px) {
   .g-row {

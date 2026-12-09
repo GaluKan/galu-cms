@@ -39,7 +39,7 @@ export const SectionView = ({ section, ctx }: { section: Section; ctx: RenderCon
       <div className={`g-container g-container-${width}`}>
         <div
           className="g-row"
-          style={clean({ gap: px(s.gap, 0, 120), alignItems: pick(s.verticalAlign, ['start', 'center', 'end'] as const) })}
+          style={clean({ gap: px(s.gap, 0, 120), '--g-gap': px(s.gap, 0, 120), alignItems: pick(s.verticalAlign, ['start', 'center', 'end'] as const) } as CSSProperties)}
         >
           {columns.map((col, i) => {
             const cs = st(col)

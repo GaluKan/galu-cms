@@ -12,6 +12,7 @@ import { Media } from './collections/Media'
 import { migrations as sqliteMigrations } from './migrations/sqlite'
 import { Pages } from './collections/Pages'
 import { Users } from './collections/Users'
+import { kitEndpoints } from './kits/import'
 import { publishEndpoints } from './publish/endpoints'
 import { SiteSettings } from './globals/SiteSettings'
 import { Footer } from './globals/Footer'
@@ -55,6 +56,8 @@ export default buildConfig({
     components: {
       // Bouton « Publier le site » en haut de toutes les pages
       actions: ['@/components/PublishButton#PublishButton'],
+      // Kits de démarrage sur le tableau de bord
+      beforeDashboard: ['@/components/KitsPanel#KitsPanel'],
     },
     // Panneau à gauche, aperçu en direct à droite (comme Elementor).
     livePreview: {
@@ -78,7 +81,7 @@ export default buildConfig({
   },
   collections: [Pages, Media, Users],
   globals: [Header, Footer, SiteSettings, Theme, Publication],
-  endpoints: publishEndpoints,
+  endpoints: [...publishEndpoints, ...kitEndpoints],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'galu-dev-secret-a-changer',
   typescript: {

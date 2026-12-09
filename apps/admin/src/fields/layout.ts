@@ -38,9 +38,15 @@ export const layoutField: ArrayField = {
               type: 'array',
               dbName: 'col',
               minRows: 1,
-              maxRows: 4,
+              maxRows: 8,
               defaultValue: [{}],
-              admin: { initCollapsed: false },
+              admin: {
+                initCollapsed: false,
+                description: {
+                  fr: 'Jusqu’à 4 colonnes côte à côte. Une colonne réglée sur 100 % prend toute la ligne (titre au-dessus, bouton en dessous…).',
+                  en: 'Up to 4 columns side by side. A 100% column takes the whole row.',
+                },
+              },
               fields: [
                 {
                   name: 'widgets',
