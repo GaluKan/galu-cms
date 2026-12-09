@@ -30,6 +30,8 @@ titre, texte, image, bouton, boîte icône (service), carte de prix, FAQ, avis c
 - **Administrateur** : modifie tout (contenu, style, thème).
 - **Éditeur** (le client) : modifie les textes et les images ; le style et le thème sont verrouillés, côté serveur.
 - Bouton **Aperçu** dans l'éditeur : le formulaire à gauche, la page à droite, mise à jour à chaque frappe (mobile, tablette, ordinateur).
+- **En-tête** : 3 modèles (logo à gauche, menu centré, logo centré), menu avec sous-menus, bouton d'action, bandeau info, option « reste en haut ». Menu mobile sans JavaScript.
+- **Pied de page** : texte de présentation, colonnes de liens, coordonnées et réseaux (repris des Réglages du site), liens légaux, copyright.
 - **Thème** : couleurs, polices, arrondis et largeur, utilisés partout (mots `primary`, `secondary`… dans les couleurs).
 
 Base de données : **SQLite** par défaut (un simple fichier, rien à installer). **PostgreSQL** est possible pour les gros sites (support en cours).

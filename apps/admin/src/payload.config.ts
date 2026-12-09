@@ -13,6 +13,8 @@ import { migrations as sqliteMigrations } from './migrations/sqlite'
 import { Pages } from './collections/Pages'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
+import { Footer } from './globals/Footer'
+import { Header } from './globals/Header'
 import { Theme } from './globals/Theme'
 
 const filename = fileURLToPath(import.meta.url)
@@ -69,7 +71,7 @@ export default buildConfig({
     fallbackLanguage: 'fr',
   },
   collections: [Pages, Media, Users],
-  globals: [SiteSettings, Theme],
+  globals: [Header, Footer, SiteSettings, Theme],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'galu-dev-secret-a-changer',
   typescript: {

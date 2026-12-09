@@ -3,8 +3,10 @@ import type { CSSProperties } from 'react'
 import type { RenderContext, Section, ThemeData } from './types'
 import { clean, color, media, mediaSrc, num, pick, px } from './utils'
 import { WIDGETS } from './widgets'
+import { FooterView, HeaderView, type FooterData, type HeaderData } from './chrome'
 
 export * from './types'
+export { FooterView, HeaderView, type FooterData, type HeaderData } from './chrome'
 export { themeVars } from './utils'
 import { themeVars } from './utils'
 
@@ -63,16 +65,22 @@ export const SectionView = ({ section, ctx }: { section: Section; ctx: RenderCon
 export type PageProps = {
   layout?: Section[] | null
   theme?: ThemeData | null
+  header?: HeaderData | null
+  footer?: FooterData | null
 } & RenderContext
 
 /** Rend une page complète (sans <html>/<body>) : sections > colonnes > widgets. */
-export const PageView = ({ layout, theme, settings, mediaUrl }: PageProps) => {
-  const ctx: RenderContext = { settings, mediaUrl }
+export const PageView = ({ layout, theme, header, footer, settings, mediaUrl, homeHref }: PageProps) => {
+  const ctx: RenderContext = { settings, mediaUrl, homeHref }
   return (
     <div className="g-page" style={themeVars(theme) as CSSProperties}>
-      {(layout ?? []).map((section, i) => (
-        <SectionView key={section.id ?? i} section={section} ctx={ctx} />
-      ))}
+      {header !== undefined && <HeaderView header={header} ctx={ctx} />}
+      <main className="g-main">
+        {(layout ?? []).map((section, i) => (
+          <SectionView key={section.id ?? i} section={section} ctx={ctx} />
+        ))}
+      </main>
+      {footer !== undefined && <FooterView footer={footer} ctx={ctx} />}
     </div>
   )
 }

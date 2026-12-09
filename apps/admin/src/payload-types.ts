@@ -92,10 +92,14 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    header: Header;
+    footer: Footer;
     'site-settings': SiteSetting;
     theme: Theme;
   };
   globalsSelect: {
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     theme: ThemeSelect<false> | ThemeSelect<true>;
   };
@@ -1121,6 +1125,130 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  menu?:
+    | {
+        label: string;
+        /**
+         * Path, anchor or URL.
+         */
+        link: string;
+        children?:
+          | {
+              label: string;
+              /**
+               * Path, anchor or URL.
+               */
+              link: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta?: {
+    /**
+     * Ex. : Devis gratuit
+     */
+    label?: string | null;
+    /**
+     * Ex. : tel:0612345678 ou /contact
+     */
+    link?: string | null;
+  };
+  topBar?: {
+    enabled?: boolean | null;
+    /**
+     * Ex. : Intervention sous 24 h · Lun–Sam
+     */
+    text?: string | null;
+    showPhone?: boolean | null;
+    showEmail?: boolean | null;
+  };
+  /**
+   * Admins only.
+   */
+  style?: {
+    layout?: ('classic' | 'center-menu' | 'stacked') | null;
+    sticky?: boolean | null;
+    logoHeight?: number | null;
+    /**
+     * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+     */
+    background?: string | null;
+    /**
+     * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+     */
+    textColor?: string | null;
+    /**
+     * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+     */
+    topBarBackground?: string | null;
+    /**
+     * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+     */
+    topBarText?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  about?: string | null;
+  columns?:
+    | {
+        title: string;
+        links?:
+          | {
+              label: string;
+              link: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  showContact?: boolean | null;
+  showSocials?: boolean | null;
+  /**
+   * E.g. Legal notice → /legal
+   */
+  legalLinks?:
+    | {
+        label: string;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * {année} = current year.
+   */
+  copyright?: string | null;
+  /**
+   * Admins only.
+   */
+  style?: {
+    /**
+     * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+     */
+    background?: string | null;
+    /**
+     * Hex code (#e30613) or theme colour: primary, secondary, text, background, surface, white, black.
+     */
+    textColor?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
@@ -1160,6 +1288,93 @@ export interface Theme {
   containerWidth?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  menu?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        children?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+      };
+  topBar?:
+    | T
+    | {
+        enabled?: T;
+        text?: T;
+        showPhone?: T;
+        showEmail?: T;
+      };
+  style?:
+    | T
+    | {
+        layout?: T;
+        sticky?: T;
+        logoHeight?: T;
+        background?: T;
+        textColor?: T;
+        topBarBackground?: T;
+        topBarText?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  about?: T;
+  columns?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  showContact?: T;
+  showSocials?: T;
+  legalLinks?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        id?: T;
+      };
+  copyright?: T;
+  style?:
+    | T
+    | {
+        background?: T;
+        textColor?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

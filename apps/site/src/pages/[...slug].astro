@@ -19,5 +19,13 @@ const image = og && typeof og === 'object' && og.url ? mediaUrl(og.url) : null
 ---
 
 <Base title={title} description={page.seo?.metaDescription} image={image}>
-  <PageView layout={page.layout} theme={content.theme} settings={content.settings} mediaUrl={mediaUrl} />
+  <PageView
+    layout={page.layout}
+    theme={content.theme}
+    settings={content.settings}
+    header={content.header}
+    footer={content.footer}
+    mediaUrl={mediaUrl}
+    homeHref={import.meta.env.BASE_URL}
+  />
 </Base>

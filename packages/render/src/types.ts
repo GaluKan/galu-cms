@@ -62,4 +62,6 @@ export type RenderContext = {
   settings?: SiteSettingsData | null
   /** Transforme l'adresse d'un média (ex. : copie locale pour le site statique). */
   mediaUrl?: (url: string) => string
+  /** Lien du logo vers l'accueil (tient compte d'un sous-dossier). */
+  homeHref?: string
 }

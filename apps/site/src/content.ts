@@ -1,4 +1,4 @@
-import type { Section, SiteSettingsData, ThemeData } from '@galu-cms/render'
+import type { FooterData, HeaderData, Section, SiteSettingsData, ThemeData } from '@galu-cms/render'
 
 import data from './data/content.json'
 
@@ -15,6 +15,8 @@ type Content = {
   pages: PublishedPage[]
   theme: ThemeData
   settings: SiteSettingsData
+  header: HeaderData
+  footer: FooterData
   mediaMap: Record<string, string>
 }
 

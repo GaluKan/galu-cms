@@ -18,7 +18,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug: 
   const { user } = await payload.auth({ headers })
   if (!user) redirect('/admin/login')
 
-  const [pages, theme, settings] = await Promise.all([
+  const [pages, theme, settings, header, footer] = await Promise.all([
     payload.find({
       collection: 'pages',
       where: { slug: { equals: slug } },
@@ -30,10 +30,12 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug: 
     }),
     payload.findGlobal({ slug: 'theme', depth: 0 }),
     payload.findGlobal({ slug: 'site-settings', depth: 1 }),
+    payload.findGlobal({ slug: 'header', depth: 0 }),
+    payload.findGlobal({ slug: 'footer', depth: 0 }),
   ])
 
   const page = pages.docs[0]
   if (!page) notFound()
 
-  return <LivePage initialData={page} theme={theme} settings={settings} />
+  return <LivePage initialData={page} theme={theme} settings={settings} header={header} footer={footer} />
 }

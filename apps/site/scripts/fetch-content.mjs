@@ -24,10 +24,12 @@ const getJSON = async (p) => {
 
 console.log(`Galu CMS · récupération du contenu depuis ${admin}`)
 
-const [pages, theme, settings] = await Promise.all([
+const [pages, theme, settings, header, footer] = await Promise.all([
   getJSON('/api/pages?where[_status][equals]=published&depth=2&limit=1000'),
   getJSON('/api/globals/theme?depth=0'),
   getJSON('/api/globals/site-settings?depth=1'),
+  getJSON('/api/globals/header?depth=0'),
+  getJSON('/api/globals/footer?depth=0'),
 ])
 
 // Tous les fichiers médias référencés, tailles d'image comprises.
@@ -65,7 +67,7 @@ for (const url of files) {
 await mkdir(path.join(root, 'src', 'data'), { recursive: true })
 await writeFile(
   path.join(root, 'src', 'data', 'content.json'),
-  JSON.stringify({ fetchedAt: new Date().toISOString(), pages: pages.docs, theme, settings, mediaMap }, null, 2),
+  JSON.stringify({ fetchedAt: new Date().toISOString(), pages: pages.docs, theme, settings, header, footer, mediaMap }, null, 2),
 )
 
 console.log(`  · ${pages.docs.length} page(s) publiée(s), ${Object.keys(mediaMap).length} média(s) copié(s)`)
