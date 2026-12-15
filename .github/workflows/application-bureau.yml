@@ -55,7 +55,7 @@ jobs:
 
       - name: Préparer le serveur
         working-directory: apps/desktop
-        run: pnpm prepare-server
+        run: pnpm build:main && pnpm prepare-server
 
       - name: Vérifier que le serveur démarre
         working-directory: apps/desktop

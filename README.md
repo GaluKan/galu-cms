@@ -43,6 +43,8 @@ Télécharge l'installateur dans les [Releases](https://github.com/GaluKan/galu-
 
 - Tout reste sur ton ordinateur : base de données, médias et clé secrète sont dans le dossier de l'utilisateur
   (menu **Galu CMS → Ouvrir le dossier des données**). Sauvegarde ce dossier pour sauvegarder tes sites.
+- **Mises à jour** : au démarrage, Galu CMS vérifie s'il existe une nouvelle version et te demande avant de l'installer.
+  Tu peux aussi vérifier à tout moment : menu **Aide → Rechercher une mise à jour…** (Windows et Linux AppImage ; sur Mac, téléchargement manuel).
 - Les installateurs ne sont pas encore signés :
   - Windows : « Windows a protégé votre ordinateur » → **Informations complémentaires → Exécuter quand même**.
   - Mac : si « l'app est endommagée », ouvre le Terminal et tape `xattr -cr "/Applications/Galu CMS.app"`.

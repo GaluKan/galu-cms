@@ -9,6 +9,8 @@ const http = require('node:http')
 const net = require('node:net')
 const path = require('node:path')
 
+const { checkForUpdates, setupUpdater } = require('./updater.cjs')
+
 const PREFERRED_PORT = 3210 // port fixe : la connexion reste mémorisée d'une ouverture à l'autre
 let server = null
 let mainWindow = null
@@ -81,7 +83,7 @@ function waitForServer(url, timeoutMs = 90_000) {
 }
 
 function serverDir() {
-  return app.isPackaged ? path.join(process.resourcesPath, 'server') : path.join(__dirname, 'server')
+  return app.isPackaged ? path.join(process.resourcesPath, 'server') : path.join(app.getAppPath(), 'server')
 }
 
 function createSplash() {
@@ -94,7 +96,7 @@ function createSplash() {
     backgroundColor: '#111111',
     webPreferences: { sandbox: true },
   })
-  splash.loadFile(path.join(__dirname, 'splash.html'))
+  splash.loadFile(path.join(app.getAppPath(), 'splash.html'))
 }
 
 function createMainWindow() {
@@ -106,7 +108,7 @@ function createMainWindow() {
     show: false,
     title: 'Galu CMS',
     backgroundColor: '#ffffff',
-    icon: path.join(__dirname, 'build', 'icon.png'),
+    icon: path.join(app.getAppPath(), 'build', 'icon.png'),
     webPreferences: { sandbox: true, contextIsolation: true },
   })
 
@@ -181,6 +183,8 @@ function buildMenu() {
       label: 'Aide',
       submenu: [
         { label: 'Site du projet (GitHub)', click: () => shell.openExternal('https://github.com/GaluKan/galu-cms') },
+        { label: 'Rechercher une mise à jour…', click: () => checkForUpdates(true) },
+        { type: 'separator' },
         { label: 'Journal de démarrage', click: () => shell.openPath(logFile()) },
         { label: `Version ${app.getVersion()}`, enabled: false },
       ],
@@ -242,6 +246,7 @@ async function start() {
 
   buildMenu()
   createMainWindow()
+  if (!process.env.GALU_SMOKE_TEST) setupUpdater({ window: () => mainWindow, logger: log })
 }
 
 app.on('before-quit', () => {
