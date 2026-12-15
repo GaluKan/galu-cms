@@ -27,6 +27,12 @@ export type ExportOptions = {
   basePath?: string | null
   /** Adresse finale, ex. https://mon-site.fr (sitemap, liens de partage). */
   siteUrl?: string | null
+  /**
+   * « online » : liens propres (../tarifs/) pour un hébergeur.
+   * « file » : liens vers les fichiers (../tarifs/index.html) pour ouvrir le site
+   * directement depuis le dossier décompressé, sans serveur (export ZIP).
+   */
+  linkStyle?: 'online' | 'file'
 }
 
 const MEDIA_PREFIX = '/api/media/file/'
@@ -45,8 +51,31 @@ const withBase = (html: string, base: string) =>
         .replace(/url\((&quot;|")\/(?!\/)/g, `url($1${base}/`)
     : html
 
+/**
+ * Rend les liens internes relatifs à la page (« / » → « ../ » ou « ../index.html »…),
+ * pour que le site marche partout : à la racine d'un domaine, dans un sous-dossier
+ * (GitHub Pages d'un dépôt) ou ouvert directement depuis le disque.
+ */
+const relativeLinks = (html: string, depth: number, style: 'online' | 'file') => {
+  const up = '../'.repeat(depth)
+  const fix = (target: string) => {
+    const m = target.match(/^([^?#]*)([?#].*)?$/)
+    const pathPart = (m?.[1] ?? '').replace(/^\/+/, '')
+    const rest = m?.[2] ?? ''
+    // Fichier (média, sitemap…) : on garde le chemin tel quel
+    if (/\.[a-z0-9]{2,5}$/i.test(pathPart)) return up + pathPart + rest
+    const dir = pathPart ? pathPart.replace(/\/?$/, '/') : ''
+    if (style === 'file') return up + dir + 'index.html' + rest
+    return (up + dir || './') + rest
+  }
+  return html
+    .replace(/(\s(?:href|src))="\/(?!\/)([^"]*)"/g, (_, attr, t) => `${attr}="${fix('/' + t)}"`)
+    .replace(/url\((&quot;|")\/(?!\/)(.*?)\1\)/g, (_, q, t) => `url(${q}${fix('/' + t)}${q})`)
+}
+
 export async function exportSite(payload: Payload, opts: ExportOptions = {}) {
   const base = (opts.basePath || '').replace(/\/$/, '')
+  const linkStyle = opts.linkStyle ?? 'online'
   const siteUrl = (opts.siteUrl || '').replace(/\/$/, '')
 
   const [pages, theme, settings, header, footer] = await Promise.all([
@@ -103,6 +132,8 @@ export async function exportSite(payload: Payload, opts: ExportOptions = {}) {
     image,
     body,
     noindex,
+    depth = 0,
+    absolute = false,
   }: {
     title: string
     description?: string | null
@@ -110,8 +141,12 @@ export async function exportSite(payload: Payload, opts: ExportOptions = {}) {
     image?: string
     body: string
     noindex?: boolean
-  }) =>
-    withBase(
+    /** Profondeur du fichier : 0 pour index.html, 1 pour services/index.html */
+    depth?: number
+    /** Page 404 en ligne : servie à n'importe quelle adresse, donc liens absolus */
+    absolute?: boolean
+  }) => {
+    const html = 
       `<!doctype html>
 <html lang="fr">
 <head>
@@ -127,9 +162,9 @@ ${description ? `<meta property="og:description" content="${esc(description)}">\
 ${body}
 </body>
 </html>
-`,
-      base,
-    )
+`
+    return absolute ? withBase(html, base) : relativeLinks(html, depth, linkStyle)
+  }
 
   for (const page of pages.docs) {
     const seo = (page.seo ?? {}) as { metaTitle?: string | null; metaDescription?: string | null; ogImage?: unknown }
@@ -144,6 +179,7 @@ ${body}
         canonical: siteUrl ? siteUrl + base + pageUrl(page.slug) : undefined,
         image: og && siteUrl ? siteUrl + base + mediaUrl(og) : undefined,
         body,
+        depth: page.slug === 'accueil' ? 0 : 1,
       }),
     )
   }
@@ -167,7 +203,7 @@ ${body}
       ],
     },
   ]
-  add('404.html', doc({ title: `Page introuvable${siteName ? ` · ${siteName}` : ''}`, body: renderToHtml(<PageView layout={notFound} {...common} />), noindex: true }))
+  add('404.html', doc({ title: `Page introuvable${siteName ? ` · ${siteName}` : ''}`, body: renderToHtml(<PageView layout={notFound} {...common} />), noindex: true, absolute: linkStyle === 'online' }))
 
   // Médias : copiés depuis le dossier d'envoi de l'admin
   const staticDir = MEDIA_DIR

@@ -1,7 +1,7 @@
 {
   "name": "galu-cms-desktop",
   "productName": "Galu CMS",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Galu CMS en application de bureau : un double-clic et l'administration s'ouvre.",
   "license": "MIT",

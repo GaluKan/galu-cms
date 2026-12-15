@@ -57,7 +57,7 @@ export const publishEndpoints: Endpoint[] = [
     handler: async (req) => {
       if (!canPublish(req)) return json({ error: 'Connexion requise.' }, 401)
       const s = await loadSettings(req)
-      const { files } = await exportSite(req.payload, { basePath: s.basePath, siteUrl: s.siteUrl })
+      const { files } = await exportSite(req.payload, { basePath: s.basePath, siteUrl: s.siteUrl, linkStyle: 'file' })
       const zip = toZip(files)
       const day = new Date().toISOString().slice(0, 10)
       return new Response(new Uint8Array(zip), {
