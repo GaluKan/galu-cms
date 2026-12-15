@@ -71,6 +71,8 @@ export default buildConfig({
     // Panneau à gauche, aperçu en direct à droite (comme Elementor).
     livePreview: {
       collections: ['pages'],
+      // Comme Elementor : la page s'affiche tout de suite à côté du formulaire
+      openByDefault: true,
       url: ({ data, req }) => {
         // L'aperçu est servi par la même application : on reprend l'adresse utilisée dans le navigateur.
         const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'localhost:3000'
