@@ -33,6 +33,8 @@ export type ExportOptions = {
    * directement depuis le dossier décompressé, sans serveur (export ZIP).
    */
   linkStyle?: 'online' | 'file'
+  /** Aperçu dans l'admin : dernière version de chaque page, brouillons compris. */
+  drafts?: boolean
 }
 
 const MEDIA_PREFIX = '/api/media/file/'
@@ -81,7 +83,7 @@ export async function exportSite(payload: Payload, opts: ExportOptions = {}) {
   const [pages, theme, settings, header, footer] = await Promise.all([
     payload.find({
       collection: 'pages',
-      where: { _status: { equals: 'published' } },
+      ...(opts.drafts ? { draft: true } : { where: { _status: { equals: 'published' } } }),
       depth: 2,
       pagination: false,
       overrideAccess: true,
@@ -93,7 +95,11 @@ export async function exportSite(payload: Payload, opts: ExportOptions = {}) {
   ])
 
   if (pages.docs.length === 0) {
-    throw new Error('Aucune page publiée : publie au moins une page (adresse « accueil » pour la page d’accueil).')
+    throw new Error(
+      opts.drafts
+        ? 'Aucune page pour l’instant : crée une page (adresse « accueil » pour la page d’accueil) ou importe un kit.'
+        : 'Aucune page publiée : publie au moins une page (adresse « accueil » pour la page d’accueil).',
+    )
   }
 
   // Médias utilisés (toutes tailles d'image comprises)

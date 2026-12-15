@@ -71,6 +71,15 @@ export const PublishButton = () => {
       <Button buttonStyle="primary" size="small" margin={false} disabled={busy} onClick={publish} tooltip={title}>
         {busy ? 'Publication…' : 'Publier le site'}
       </Button>
+      <a
+        href="/site/index.html"
+        target="_blank"
+        rel="noopener"
+        title="Voir le site complet tel qu’il sera publié (brouillons compris)"
+        style={{ fontSize: 13, whiteSpace: 'nowrap' }}
+      >
+        Voir le site
+      </a>
       <a href="/api/publish/zip" title="Télécharger le site en ZIP" style={{ fontSize: 13 }}>
         ZIP
       </a>

@@ -81,6 +81,11 @@ Les pages existantes ne sont jamais écrasées sans cocher « Remplacer les page
 
 Ajouter un kit : un dossier dans `apps/admin/src/kits/` (voir `depannage/`) et une ligne dans `KITS` (`kits/import.ts`).
 
+## Voir le site avant de le publier
+
+Le lien **Voir le site** (à côté de « Publier le site ») ouvre le site complet dans une nouvelle fenêtre, tel qu'il sera publié,
+brouillons compris : on clique dans les menus comme sur le vrai site, sans passer par le ZIP.
+
 ## Publier le site en un clic
 
 Dans l'administration, menu **Publication** (réservé aux administrateurs) : choisis une destination, puis clique **Publier le site** en haut de l'écran. Les éditeurs peuvent aussi publier.
