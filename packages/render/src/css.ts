@@ -343,4 +343,24 @@ h4.g-heading { font-size: 1.15rem; }
 
 /* Ancres (#tarifs…) : ne pas passer sous l’en-tête collant */
 .g-section[id] { scroll-margin-top: 120px; }
+
+/* ---------- Avis Google ---------- */
+.g-greviews { margin-bottom: 16px; }
+.g-greviews-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 20px; }
+.g-greviews[style*='center'] .g-greviews-summary { justify-content: center; }
+.g-greviews-score { font-size: 2rem; font-weight: 800; line-height: 1; }
+.g-greviews-summary .g-stars { margin: 0; font-size: 1.2rem; }
+.g-greviews-count { opacity: 0.8; }
+.g-greviews-google { font-weight: 700; }
+.g-greviews-grid { display: grid; gap: 20px; text-align: left; }
+.g-greviews-card { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.g-greviews-card blockquote { margin: 0; flex: 1; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.g-greviews-card figcaption { display: flex; align-items: center; gap: 10px; }
+.g-greviews-card figcaption > span:last-child { display: flex; flex-direction: column; }
+.g-greviews-card figcaption a { color: inherit; font-weight: 700; text-decoration: none; }
+.g-greviews-card small { opacity: 0.65; }
+.g-greviews-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; background: var(--g-primary); color: #fff; font-weight: 700; font-size: 0.9rem; }
+.g-greviews-link { margin: 16px 0 0; }
+.g-greviews-empty { padding: 16px; border: 2px dashed color-mix(in srgb, currentColor 25%, transparent); border-radius: var(--g-radius); font-size: 0.95rem; }
+@media (max-width: 767px) { .g-greviews-grid { grid-template-columns: 1fr !important; } }
 `

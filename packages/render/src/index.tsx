@@ -71,8 +71,8 @@ export type PageProps = {
 } & RenderContext
 
 /** Rend une page complète (sans <html>/<body>) : sections > colonnes > widgets. */
-export const PageView = ({ layout, theme, header, footer, settings, mediaUrl, homeHref }: PageProps) => {
-  const ctx: RenderContext = { settings, mediaUrl, homeHref }
+export const PageView = ({ layout, theme, header, footer, settings, mediaUrl, homeHref, googleReviews, editing }: PageProps) => {
+  const ctx: RenderContext = { settings, mediaUrl, homeHref, googleReviews, editing }
   return (
     <div className="g-page" style={themeVars(theme) as CSSProperties}>
       {header !== undefined && <HeaderView header={header} ctx={ctx} />}

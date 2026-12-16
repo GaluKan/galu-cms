@@ -271,6 +271,49 @@ export const MapWidget: Block = {
   ],
 }
 
+export const GoogleReviewsWidget: Block = {
+  slug: 'googleReviews',
+  dbName: 'g_reviews',
+  labels: { singular: { fr: 'Avis Google', en: 'Google reviews' }, plural: { fr: 'Avis Google', en: 'Google reviews' } },
+  admin: {
+    // Les avis eux-mêmes se règlent dans Globals → Avis Google
+  },
+  fields: [
+    contentAndStyleTabs(
+      [
+        {
+          name: 'info',
+          type: 'ui',
+          admin: { components: { Field: '@/components/GoogleReviewsHint#GoogleReviewsHint' } },
+        },
+        {
+          type: 'row',
+          fields: [
+            { name: 'max', label: { fr: 'Nombre d’avis', en: 'Number of reviews' }, type: 'number', min: 1, max: 5, defaultValue: 3 },
+            {
+              name: 'minRating',
+              label: { fr: 'Note minimale', en: 'Minimum rating' },
+              type: 'select',
+              defaultValue: '1',
+              options: [
+                { label: { fr: 'Tous les avis', en: 'All reviews' }, value: '1' },
+                { label: '4 ★ et plus', value: '4' },
+                { label: '5 ★', value: '5' },
+              ],
+            },
+          ],
+        },
+        { name: 'showSummary', label: { fr: 'Afficher la note moyenne et le nombre d’avis', en: 'Show average rating' }, type: 'checkbox', defaultValue: true },
+        { name: 'linkLabel', label: { fr: 'Texte du lien vers Google', en: 'Link text' }, type: 'text', defaultValue: 'Voir tous les avis sur Google' },
+      ],
+      [
+        alignField,
+        { name: 'columns', label: { fr: 'Colonnes', en: 'Columns' }, type: 'number', min: 1, max: 3 },
+      ],
+    ),
+  ],
+}
+
 export const SpacerWidget: Block = {
   slug: 'spacer',
   labels: { singular: { fr: 'Espace', en: 'Spacer' }, plural: { fr: 'Espaces', en: 'Spacers' } },
@@ -288,6 +331,7 @@ export const widgets: Block[] = [
   PriceCardWidget,
   FaqWidget,
   TestimonialWidget,
+  GoogleReviewsWidget,
   GalleryWidget,
   ContactInfoWidget,
   MapWidget,

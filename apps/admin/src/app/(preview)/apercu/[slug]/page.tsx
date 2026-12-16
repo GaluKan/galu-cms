@@ -3,6 +3,8 @@ import { notFound, redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
+import { getGoogleReviews } from '@/google/reviews'
+
 import { LivePage } from './LivePage'
 
 export const dynamic = 'force-dynamic'
@@ -36,6 +38,9 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug: 
 
   const page = pages.docs[0]
   if (!page) notFound()
+  const googleReviews = await getGoogleReviews(payload).catch(() => null)
 
-  return <LivePage initialData={page} theme={theme} settings={settings} header={header} footer={footer} />
+  return (
+    <LivePage initialData={page} theme={theme} settings={settings} header={header} footer={footer} googleReviews={googleReviews} />
+  )
 }

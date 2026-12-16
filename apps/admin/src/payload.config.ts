@@ -16,6 +16,7 @@ import { kitEndpoints } from './kits/import'
 import { publishEndpoints } from './publish/endpoints'
 import { SiteSettings } from './globals/SiteSettings'
 import { Footer } from './globals/Footer'
+import { GoogleReviews, googleReviewsEndpoints } from './globals/GoogleReviews'
 import { Header } from './globals/Header'
 import { Publication } from './globals/Publication'
 import { Theme } from './globals/Theme'
@@ -91,8 +92,8 @@ export default buildConfig({
     fallbackLanguage: 'fr',
   },
   collections: [Pages, Media, Users],
-  globals: [Header, Footer, SiteSettings, Theme, Publication],
-  endpoints: [...publishEndpoints, ...kitEndpoints],
+  globals: [Header, Footer, SiteSettings, Theme, GoogleReviews, Publication],
+  endpoints: [...publishEndpoints, ...kitEndpoints, ...googleReviewsEndpoints],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'galu-dev-secret-a-changer',
   typescript: {

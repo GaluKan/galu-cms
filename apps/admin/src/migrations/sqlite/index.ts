@@ -2,6 +2,7 @@ import * as migration_20261209_074920_initial from './20261209_074920_initial';
 import * as migration_20261209_075752_header_footer from './20261209_075752_header_footer';
 import * as migration_20261209_123512_publication from './20261209_123512_publication';
 import * as migration_20261209_175025_admin_preferences from './20261209_175025_admin_preferences';
+import * as migration_20261216_233005_google_reviews from './20261216_233005_google_reviews';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261209_175025_admin_preferences.up,
     down: migration_20261209_175025_admin_preferences.down,
-    name: '20261209_175025_admin_preferences'
+    name: '20261209_175025_admin_preferences',
+  },
+  {
+    up: migration_20261216_233005_google_reviews.up,
+    down: migration_20261216_233005_google_reviews.down,
+    name: '20261216_233005_google_reviews'
   },
 ];

@@ -3,6 +3,7 @@
 import {
   PageView,
   type FooterData,
+  type GoogleReviewsData,
   type HeaderData,
   type Section,
   type SiteSettingsData,
@@ -20,12 +21,14 @@ export const LivePage = ({
   settings,
   header,
   footer,
+  googleReviews,
 }: {
   initialData: Page
   theme: ThemeData
   settings: SiteSettingsData
   header: HeaderData
   footer: FooterData
+  googleReviews: GoogleReviewsData | null
 }) => {
   // Dans l'aperçu, les liens du site (« / », « /services#reparation »…) mènent à l'aperçu de la page visée.
   useEffect(() => {
@@ -61,6 +64,8 @@ export const LivePage = ({
       header={header}
       footer={footer}
       homeHref="/apercu/accueil"
+      googleReviews={googleReviews}
+      editing
     />
   )
 }

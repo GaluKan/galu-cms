@@ -96,6 +96,7 @@ export interface Config {
     footer: Footer;
     'site-settings': SiteSetting;
     theme: Theme;
+    'google-reviews': GoogleReview;
     publication: Publication;
   };
   globalsSelect: {
@@ -103,6 +104,7 @@ export interface Config {
     footer: FooterSelect<false> | FooterSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     theme: ThemeSelect<false> | ThemeSelect<true>;
+    'google-reviews': GoogleReviewsSelect<false> | GoogleReviewsSelect<true>;
     publication: PublicationSelect<false> | PublicationSelect<true>;
   };
   locale: null;
@@ -365,6 +367,23 @@ export interface Page {
                         blockType: 'testimonial';
                       }
                     | {
+                        max?: number | null;
+                        minRating?: ('1' | '4' | '5') | null;
+                        showSummary?: boolean | null;
+                        linkLabel?: string | null;
+                        /**
+                         * Admins only.
+                         */
+                        style?: {
+                          align?: ('left' | 'center' | 'right') | null;
+                          columns?: number | null;
+                          marginBottom?: number | null;
+                        };
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'googleReviews';
+                      }
+                    | {
                         images: (number | Media)[];
                         /**
                          * Admins only.
@@ -533,7 +552,7 @@ export interface Media {
 export interface User {
   id: number;
   name?: string | null;
-  role: 'admin' | 'editor';
+  role?: ('admin' | 'editor') | null;
   /**
    * These settings only affect you, on every device. They do not change the public site.
    */
@@ -890,6 +909,23 @@ export interface PagesSelect<T extends boolean = true> {
                             | {
                                 align?: T;
                                 card?: T;
+                                marginBottom?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    googleReviews?:
+                      | T
+                      | {
+                          max?: T;
+                          minRating?: T;
+                          showSummary?: T;
+                          linkLabel?: T;
+                          style?:
+                            | T
+                            | {
+                                align?: T;
+                                columns?: T;
                                 marginBottom?: T;
                               };
                           id?: T;
@@ -1312,6 +1348,39 @@ export interface Theme {
   createdAt?: string | null;
 }
 /**
+ * Show your real Google reviews with the "Google reviews" widget.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-reviews".
+ */
+export interface GoogleReview {
+  id: number;
+  /**
+   * console.cloud.google.com → nouveau projet → activer « Places API (New) » → Identifiants → Créer une clé API (limite-la à « Places API (New) »). Stored encrypted. To change it, clear the field and paste the new value.
+   */
+  apiKey?: string | null;
+  language?: ('fr' | 'en') | null;
+  placeName?: string | null;
+  /**
+   * Filled in by the search above.
+   */
+  placeId?: string | null;
+  cache?: {
+    fetchedAt?: string | null;
+    data?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Choose where to put the site online, then use the "Publish site" button.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1521,6 +1590,25 @@ export interface ThemeSelect<T extends boolean = true> {
   bodyFont?: T;
   radius?: T;
   containerWidth?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-reviews_select".
+ */
+export interface GoogleReviewsSelect<T extends boolean = true> {
+  apiKey?: T;
+  language?: T;
+  placeName?: T;
+  placeId?: T;
+  cache?:
+    | T
+    | {
+        fetchedAt?: T;
+        data?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

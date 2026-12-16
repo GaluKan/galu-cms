@@ -12,6 +12,7 @@ import path from 'node:path'
 import type { Payload } from 'payload'
 
 import { MEDIA_DIR } from '../collections/Media'
+import { getGoogleReviews } from '../google/reviews'
 import { renderToHtml } from './html'
 
 /**
@@ -122,7 +123,11 @@ export async function exportSite(payload: Payload, opts: ExportOptions = {}) {
   const add = (p: string, data: string | Buffer) => files.push({ path: p, data: typeof data === 'string' ? Buffer.from(data) : data })
 
   const siteName = settings?.siteName || ''
+  // Avis Google : seulement si une page utilise le widget (évite un appel inutile à Google)
+  const usesGoogleReviews = JSON.stringify(pages.docs).includes('"blockType":"googleReviews"')
+  const googleReviews = usesGoogleReviews ? await getGoogleReviews(payload) : null
   const common = {
+    googleReviews,
     theme: theme as ThemeData,
     settings: settings as SiteSettingsData,
     header: header as HeaderData,

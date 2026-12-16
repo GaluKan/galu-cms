@@ -70,6 +70,16 @@ couleur d'accent (8 couleurs ou couleur libre), mode clair / sombre / automatiqu
 Ces réglages sont enregistrés dans son compte : ils le suivent sur tous ses appareils et ne changent rien au site public.
 La page de connexion et la barre du haut affichent le logo et le nom du site (Réglages du site).
 
+## Avis Google
+
+Le widget **Avis Google** affiche tes vrais avis (note moyenne, nombre d'avis et jusqu'à 5 avis choisis par Google), avec un lien vers ta fiche.
+
+1. Crée une clé API : [console.cloud.google.com](https://console.cloud.google.com) → nouveau projet → activer **Places API (New)** → Identifiants → **Créer une clé API**, limitée à « Places API (New) ». Google demande une carte bancaire, mais un petit site reste dans l'usage gratuit mensuel (pense à régler une alerte de budget).
+2. Dans l'admin : **Globals → Avis Google**, colle la clé, enregistre, puis **Trouver mon établissement** et **Choisir**.
+3. Ajoute le widget **Avis Google** dans une page.
+
+Les avis sont gardés 24 h puis redemandés à Google (peu d'appels, donc gratuit). La clé est chiffrée et réservée aux administrateurs.
+
 ## Kits de démarrage
 
 Sur le tableau de bord (administrateurs), **Kits de démarrage → Importer ce kit** crée un site complet en quelques secondes :

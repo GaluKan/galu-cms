@@ -282,6 +282,80 @@ const MapW = ({ w }: Props) => {
   )
 }
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join('')
+
+const GoogleReviewsW = ({ w, ctx }: Props) => {
+  const data = ctx.googleReviews
+  const s = st(w)
+  if (!data) {
+    return ctx.editing ? (
+      <div className="g-greviews-empty" style={base(w)}>
+        Avis Google : renseigne la clé API et ton établissement dans <strong>Globals → Avis Google</strong>.
+      </div>
+    ) : null
+  }
+  const min = Number(w.minRating ?? 1) || 1
+  const max = num(w.max, 1, 5) ?? 3
+  const reviews = (data.reviews ?? []).filter((r) => (r.rating ?? 0) >= min && str(r.text)).slice(0, max)
+  const href = safeHref(data.mapsUrl)
+  const cols = num(s.columns, 1, 3) ?? Math.min(3, Math.max(1, reviews.length))
+  return (
+    <div className="g-greviews" style={base(w)}>
+      {w.showSummary !== false && data.rating !== undefined && (
+        <div className="g-greviews-summary">
+          <span className="g-greviews-score">{data.rating.toFixed(1).replace('.', ',')}</span>
+          <span className="g-stars" aria-label={`${data.rating} sur 5`}>
+            {'★'.repeat(Math.round(data.rating))}
+            <span className="g-stars-off">{'★'.repeat(5 - Math.round(data.rating))}</span>
+          </span>
+          <span className="g-greviews-count">
+            {data.count ?? 0} avis <span className="g-greviews-google">Google</span>
+          </span>
+        </div>
+      )}
+      <div className="g-greviews-grid" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+        {reviews.map((r, i) => (
+          <figure key={i} className="g-greviews-card g-card">
+            <div className="g-stars" aria-label={`${r.rating} sur 5`}>
+              {'★'.repeat(Math.round(r.rating ?? 0))}
+              <span className="g-stars-off">{'★'.repeat(5 - Math.round(r.rating ?? 0))}</span>
+            </div>
+            <blockquote>{r.text}</blockquote>
+            <figcaption>
+              <span className="g-greviews-avatar" aria-hidden="true">
+                {initials(r.author ?? '?')}
+              </span>
+              <span>
+                {safeHref(r.authorUrl) ? (
+                  <a href={safeHref(r.authorUrl)} target="_blank" rel="noopener noreferrer nofollow">
+                    {r.author}
+                  </a>
+                ) : (
+                  <strong>{r.author}</strong>
+                )}
+                {str(r.when) && <small>{r.when} · Google</small>}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {href && (
+        <p className="g-greviews-link">
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {str(w.linkLabel) ?? 'Voir tous les avis sur Google'}
+          </a>
+        </p>
+      )}
+    </div>
+  )
+}
+
 const Spacer = ({ w }: Props) => <div className="g-spacer" aria-hidden="true" style={{ height: px(w.height, 4, 400) ?? '32px' }} />
 
 export const WIDGETS: Record<string, (p: Props) => ReactNode> = {
@@ -293,6 +367,7 @@ export const WIDGETS: Record<string, (p: Props) => ReactNode> = {
   priceCard: PriceCard,
   faq: Faq,
   testimonial: Testimonial,
+  googleReviews: GoogleReviewsW,
   gallery: Gallery,
   contactInfo: ContactInfo,
   map: MapW,

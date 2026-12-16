@@ -21,8 +21,10 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { GoogleReviewsHint as GoogleReviewsHint_ed5091d19bdf1ebf36554113a405fbca } from '@/components/GoogleReviewsHint'
 import { SectionRowLabel as SectionRowLabel_ae1c4365d5ae4136760591ff946aa806 } from '@/components/SectionRowLabel'
 import { AccentColorField as AccentColorField_3f5b012ac3d1e4e2687c79c3c9cc239e } from '@/components/AccentColorField'
+import { GooglePlaceFinder as GooglePlaceFinder_b47bff26319130016fd635f88645d7de } from '@/components/GooglePlaceFinder'
 import { AdminIcon as AdminIcon_5fee7b1d7887f8ee4c45775348e4cb18 } from '@/components/AdminBrand'
 import { AdminLogo as AdminLogo_5fee7b1d7887f8ee4c45775348e4cb18 } from '@/components/AdminBrand'
 import { PublishButton as PublishButton_9f239ede53c2fbd2fe6091db1ec7e675 } from '@/components/PublishButton'
@@ -55,8 +57,10 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/GoogleReviewsHint#GoogleReviewsHint": GoogleReviewsHint_ed5091d19bdf1ebf36554113a405fbca,
   "@/components/SectionRowLabel#SectionRowLabel": SectionRowLabel_ae1c4365d5ae4136760591ff946aa806,
   "@/components/AccentColorField#AccentColorField": AccentColorField_3f5b012ac3d1e4e2687c79c3c9cc239e,
+  "@/components/GooglePlaceFinder#GooglePlaceFinder": GooglePlaceFinder_b47bff26319130016fd635f88645d7de,
   "@/components/AdminBrand#AdminIcon": AdminIcon_5fee7b1d7887f8ee4c45775348e4cb18,
   "@/components/AdminBrand#AdminLogo": AdminLogo_5fee7b1d7887f8ee4c45775348e4cb18,
   "@/components/PublishButton#PublishButton": PublishButton_9f239ede53c2fbd2fe6091db1ec7e675,

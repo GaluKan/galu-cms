@@ -58,7 +58,19 @@ export type SiteSettingsData = {
   socials?: { label?: string | null; url?: string | null }[] | null
 }
 
+/** Avis Google déjà récupérés (voir l'admin). */
+export type GoogleReviewsData = {
+  placeName?: string
+  rating?: number
+  count?: number
+  mapsUrl?: string
+  reviews?: { author?: string; authorUrl?: string; rating?: number; text?: string; when?: string }[]
+}
+
 export type RenderContext = {
+  googleReviews?: GoogleReviewsData | null
+  /** Aperçu dans l'éditeur : affiche un message quand un widget n'a pas encore de données. */
+  editing?: boolean
   settings?: SiteSettingsData | null
   /** Transforme l'adresse d'un média (ex. : copie locale pour le site statique). */
   mediaUrl?: (url: string) => string
